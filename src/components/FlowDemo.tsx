@@ -207,7 +207,7 @@ export function FlowDemo() {
   const pointLabel = locale === "es" ? activePoint.es : activePoint.en
 
   return (
-    <div ref={root} className="mt-10 border-t border-line pt-8">
+    <div ref={root} data-cursor="chart" className="mt-10 border-t border-line pt-8">
       <div className="flex flex-wrap items-center gap-3">
         <span className="rounded-full border border-dashed border-accent px-3 py-1 text-xs font-medium tracking-[0.12em] text-accent uppercase">
           {text.badge}

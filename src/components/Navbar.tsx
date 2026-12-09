@@ -121,7 +121,7 @@ export function Navbar() {
             onClick={openWrite}
             className="pressable hidden h-11 items-center rounded-full bg-black/55 px-4 text-sm font-medium whitespace-nowrap text-text md:inline-flex"
           >
-            {copy.hero.cta}
+            {copy.nav.talk}
           </button>
           <button
             ref={menuButton}

@@ -445,3 +445,228 @@ body {
     border: 1px solid #fff;
   }
 }
+
+/*
+ * CURSOR PROPIO (Cursor.tsx). La clase la pone el componente solo con mouse real: si el JS
+ * no corre, queda la flecha del sistema. Colores: blanco, tinta y acento; nada nuevo.
+ * Cambios de modo en 160–240 ms con ease-out. La posición y el tamaño los escribe el JS.
+ */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.cursor-layer[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* Punto: blanco con borde de tinta y brillo del acento, visible sobre el humo y sobre fotos claras. */
+.cursor-dot > span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(5 4 8 / 0.55),
+    0 0 14px 3px rgb(169 155 247 / 0.55);
+  transform: translate(-50%, -50%);
+  transition:
+    width 160ms ease-out,
+    height 160ms ease-out,
+    border-radius 160ms ease-out,
+    background-color 160ms ease-out,
+    scale 140ms ease-out,
+    opacity 160ms ease-out;
+}
+
+.cursor-dot[data-mode="hug"] > span {
+  width: 5px;
+  height: 5px;
+}
+
+/* Sobre texto, el punto se estira en barrita; su centro sigue donde apunta el mouse. */
+.cursor-dot[data-mode="text"] > span {
+  width: 2px;
+  height: 22px;
+  border-radius: 1px;
+}
+
+.cursor-dot[data-mode="chart"] > span {
+  width: 4px;
+  height: 4px;
+  background: var(--color-accent);
+}
+
+/* Sobre una imagen la flecha ocupa el centro: el punto se apaga. */
+.cursor-dot[data-mode="media"] > span {
+  scale: 0;
+  opacity: 0;
+}
+
+.cursor-dot[data-pressed] > span {
+  scale: 0.7;
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgb(169 155 247 / 0.75);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transition:
+    border-color 200ms ease-out,
+    background-color 200ms ease-out,
+    backdrop-filter 240ms ease-out;
+}
+
+.cursor-ring[data-mode="hug"] {
+  border-color: var(--color-accent);
+  background-color: rgb(169 155 247 / 0.1);
+}
+
+.cursor-ring[data-mode="text"] {
+  border-color: transparent;
+}
+
+/* Lente: sobre los títulos el aro crece y aclara lo que tiene debajo. */
+.cursor-ring[data-mode="lens"] {
+  border-color: rgb(255 255 255 / 0.35);
+  background-color: rgb(169 155 247 / 0.08);
+  backdrop-filter: brightness(1.35) saturate(1.2);
+}
+
+/* Imagen enlazada: aro relleno con el acento y flecha que entra en su propia dirección. */
+.cursor-ring[data-mode="media"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.cursor-arrow {
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  translate: -7px 7px;
+  scale: 0.6;
+  transition:
+    opacity 140ms ease-out,
+    translate 220ms ease-out,
+    scale 220ms ease-out;
+}
+
+.cursor-ring[data-mode="media"] .cursor-arrow {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Mira de datos: cuadrado chico con dos líneas que cruzan el punto. */
+.cursor-ring[data-mode="chart"] {
+  border-color: var(--color-accent);
+}
+
+.cursor-ring::before,
+.cursor-ring::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  background: rgb(169 155 247 / 0.7);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  transition:
+    opacity 160ms ease-out,
+    transform 200ms ease-out;
+}
+
+.cursor-ring::before {
+  width: 44px;
+  height: 1px;
+}
+
+.cursor-ring::after {
+  width: 1px;
+  height: 44px;
+}
+
+.cursor-ring[data-mode="chart"]::before,
+.cursor-ring[data-mode="chart"]::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Esfera: el aro se vuelve punteado y gira lento; al arrastrar se cierra (lo achica el JS). */
+.cursor-ring[data-mode="grab"] {
+  border-color: transparent;
+}
+
+.cursor-ring[data-mode="grab"]::before {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  border: 1.5px dashed var(--color-accent);
+  background: transparent;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  animation: cursor-spin 6s linear infinite;
+}
+
+@keyframes cursor-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+/* Onda del clic. */
+.cursor-wave {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-accent);
+  animation: cursor-wave 480ms ease-out forwards;
+}
+
+@keyframes cursor-wave {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot > span,
+  .cursor-ring,
+  .cursor-arrow,
+  .cursor-ring::before,
+  .cursor-ring::after {
+    transition: opacity 120ms linear;
+  }
+
+  .cursor-ring[data-mode="grab"]::before {
+    animation: none;
+  }
+}

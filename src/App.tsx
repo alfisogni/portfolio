@@ -2,6 +2,7 @@ import { useRef } from "react"
 import { useSmoothScroll } from "./smooth.ts"
 import { About } from "./components/About.tsx"
 import { BackgroundVideo } from "./components/BackgroundVideo.tsx"
+import { Cursor } from "./components/Cursor.tsx"
 import { Contact } from "./components/Contact.tsx"
 import { Hero } from "./components/Hero.tsx"
 import { Navbar } from "./components/Navbar.tsx"
@@ -35,6 +36,7 @@ export default function App() {
             </div>
           </div>
         </LocaleFade>
+        <Cursor />
       </div>
       </VideoProvider>
       </WriteProvider>

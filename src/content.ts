@@ -31,11 +31,6 @@ export const projectMedia = [
     image: "/projects/clipflow.webp",
   },
   {
-    name: "Mystic Trading",
-    href: "https://mystic-trading.vercel.app",
-    image: "/projects/mystic.jpeg",
-  },
-  {
     name: "Thot",
     href: "https://thot-scout-sys.vercel.app/login",
     image: "/projects/thot.webp",
@@ -44,6 +39,11 @@ export const projectMedia = [
     name: "Minerva",
     href: "https://minerva-nine-xi.vercel.app",
     image: "/projects/minerva.webp",
+  },
+  {
+    name: "Mystic Trading",
+    href: "https://mystic-trading.vercel.app",
+    image: "/projects/mystic.jpeg",
   },
 ]
 
@@ -71,6 +71,8 @@ type Copy = {
   }
   hero: {
     lines: readonly string[]
+    /** Línea de apoyo debajo del título, con el estilo secundario del sitio. */
+    support: string
     cta: string
     prompt: string
     thanks: string
@@ -198,7 +200,8 @@ export const copy: Record<Locale, Copy> = {
     },
     hero: {
       lines: ["Diseñando y construyendo", "experiencias digitales."],
-      cta: "Dejá tu email",
+      support: "Sistemas a medida y automatización con IA para que tu equipo trabaje mejor.",
+      cta: "Pedí tu diagnóstico",
       prompt: "Dejá tu email y te escribo",
       thanks: "Gracias, te escribo pronto",
       sending: "Enviando…",
@@ -263,7 +266,6 @@ export const copy: Record<Locale, Copy> = {
         { title: "Automatizaciones", detail: "Flujos con n8n e integración entre sistemas para sacarle trabajo manual al equipo." },
         { title: "Apps web a medida", detail: "Plataformas en React, TypeScript y Node, de punta a punta." },
         { title: "Microsoft 365 y Azure", detail: "Integraciones con SharePoint, Graph, Planner, DevOps e identidad de Azure." },
-        { title: "Contenido con IA", detail: "Documentación generada automáticamente y clips de video con IA." },
       ],
       openTitle: "¿Tenés otra cosa en mente?",
       openBody: "Si no está en la lista, contame el problema. Lo más probable es que se pueda resolver.",
@@ -281,11 +283,6 @@ export const copy: Record<Locale, Copy> = {
         },
         {
           description:
-            "Landing para una comunidad de trading, con componentes reutilizables, sistema de temas, secciones dinámicas y formularios validados.",
-          tags: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
-        },
-        {
-          description:
             "Plataforma de gestión de objetivos orientada a equipos construida sobre arquitectura desacoplada, diseñada para planificar, ejecutar y monitorear el progreso de forma estructurada. Permite descomponer metas en subtareas, centralizar la colaboración y visualizar el estado general.",
           tags: ["Node.js", "Express", "PostgreSQL", "React", "TypeScript", "Ant Design", "JWT"],
         },
@@ -293,6 +290,11 @@ export const copy: Record<Locale, Copy> = {
           description:
             "Sistema de automatización de documentación técnica con IA. Procesa múltiples archivos de proyecto, genera documentos Word estructurados con 12 secciones, gestión de versiones e historial de actividad.",
           tags: ["React", "TypeScript", "Ant Design", "Integración con IA", "Automatización de documentos"],
+        },
+        {
+          description:
+            "Landing para una comunidad de trading, con componentes reutilizables, sistema de temas, secciones dinámicas y formularios validados.",
+          tags: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
         },
       ],
     featured: {
@@ -340,15 +342,15 @@ export const copy: Record<Locale, Copy> = {
     },
     },
     contactSection: {
-      title: "Contacto",
-      intro: "Si tenés un proyecto en mente, escribime. Respondo por mail.",
+      title: "Diagnóstico gratis de 30 minutos",
+      intro: "Contame qué tarea de tu equipo te come más tiempo y te digo si se puede automatizar.",
       nameLabel: "Nombre",
       emailLabel: "Email",
-      messageLabel: "Mensaje",
+      messageLabel: "¿Qué tarea de tu equipo te come más tiempo?",
       namePlaceholder: "Tu nombre",
       emailPlaceholder: "Tu email",
       messagePlaceholder: "Tu mensaje",
-      send: "Enviar mensaje",
+      send: "Quiero mi diagnóstico",
       sending: "Enviando…",
       sent: "Mensaje enviado",
       success: "Listo. Te respondo pronto.",
@@ -377,7 +379,8 @@ export const copy: Record<Locale, Copy> = {
     },
     hero: {
       lines: ["Designing and building", "digital experiences."],
-      cta: "Get in touch",
+      support: "Custom systems and AI automation so your team works better.",
+      cta: "Get your diagnosis",
       prompt: "Leave Your Email And I'll Reach Out",
       thanks: "Thanks, I'll Be In Touch Soon",
       sending: "Sending…",
@@ -442,7 +445,6 @@ export const copy: Record<Locale, Copy> = {
         { title: "Automation", detail: "n8n workflows and integrations between systems that take manual work off the team." },
         { title: "Custom web apps", detail: "Platforms in React, TypeScript and Node, end to end." },
         { title: "Microsoft 365 and Azure", detail: "Integrations with SharePoint, Graph, Planner, DevOps and Azure identity." },
-        { title: "AI content", detail: "Automatically generated documentation and AI video clips." },
       ],
       openTitle: "Something else in mind?",
       openBody: "If it isn't on the list, tell me the problem. Chances are it can be solved.",
@@ -460,11 +462,6 @@ export const copy: Record<Locale, Copy> = {
         },
         {
           description:
-            "Landing for a trading community, with reusable components, a theme system, dynamic sections, and validated forms.",
-          tags: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
-        },
-        {
-          description:
             "Goal-management platform for teams, built on a decoupled architecture, designed to plan, run, and monitor progress in a structured way. It breaks goals into subtasks, centralizes collaboration, and shows overall status.",
           tags: ["Node.js", "Express", "PostgreSQL", "React", "TypeScript", "Ant Design", "JWT"],
         },
@@ -472,6 +469,11 @@ export const copy: Record<Locale, Copy> = {
           description:
             "Technical-documentation automation with AI. It processes multiple project files, generates structured Word documents with 12 sections, and keeps version history and an activity log.",
           tags: ["React", "TypeScript", "Ant Design", "AI Integration", "Document automation"],
+        },
+        {
+          description:
+            "Landing for a trading community, with reusable components, a theme system, dynamic sections, and validated forms.",
+          tags: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
         },
       ],
     featured: {
@@ -518,15 +520,15 @@ export const copy: Record<Locale, Copy> = {
     },
     },
     contactSection: {
-      title: "Contact",
-      intro: "If you have a project in mind, write to me. I reply by email.",
+      title: "Free 30-minute diagnosis",
+      intro: "Tell me which task eats up most of your team's time and I'll tell you whether it can be automated.",
       nameLabel: "Name",
       emailLabel: "Email",
-      messageLabel: "Message",
+      messageLabel: "Which task eats up most of your team's time?",
       namePlaceholder: "Your name",
       emailPlaceholder: "Your email",
       messagePlaceholder: "Your message",
-      send: "Send message",
+      send: "I want my diagnosis",
       sending: "Sending…",
       sent: "Message sent",
       success: "Done. I'll reply soon.",

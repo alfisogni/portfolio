@@ -11,7 +11,8 @@ type Status = "idle" | "sending" | "sent" | "error"
 
 export function Hero() {
   const { copy } = useLocale()
-  const { open, openWrite, closeWrite } = useWrite()
+  // El campo de email lo abre el botón del navbar; el CTA del hero lleva a Contacto.
+  const { open, closeWrite } = useWrite()
   const reduced = useReducedMotion()
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<Status>("idle")
@@ -119,6 +120,7 @@ export function Hero() {
             Luca Alejandro Fisogni
           </motion.h1>
           <motion.p
+            data-cursor="lens"
             className="w-full bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text font-medium tracking-[-0.02em] text-transparent"
             // bg-clip-text solo pinta dentro de la caja: con line-height 1.08 la cola de la "g" queda
             // afuera y se corta. El padding agranda la caja hacia abajo y el margen lo descuenta,
@@ -139,6 +141,14 @@ export function Hero() {
                 {line}
               </span>
             ))}
+          </motion.p>
+          <motion.p
+            className="mb-6 max-w-xl text-body text-muted"
+            initial={enter}
+            animate={shown}
+            transition={{ ...enterTransition, delay: reduced ? 0 : 0.22 }}
+          >
+            {copy.hero.support}
           </motion.p>
           </div>
           <motion.div
@@ -205,11 +215,10 @@ export function Hero() {
                 </button>
                 </motion.div>
               ) : (
-                <motion.button
+                <motion.a
                   key="cta"
-                  type="button"
-                  className="pressable h-11 cursor-pointer rounded-full border border-white/10 px-10 text-base font-medium text-white/90 backdrop-blur-sm transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.02]"
-                  onClick={openWrite}
+                  href="#contact"
+                  className="pressable inline-flex h-11 cursor-pointer items-center rounded-full border border-white/10 px-10 text-base font-medium text-white/90 backdrop-blur-sm transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.02]"
                   whileTap={{ scale: 0.97 }}
                   initial={{ scale: 0.97, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
@@ -217,7 +226,7 @@ export function Hero() {
                   transition={{ duration: 0.1, ease: "easeOut" }}
                 >
                   {copy.hero.cta}
-                </motion.button>
+                </motion.a>
               )}
             </AnimatePresence>
             <p className="sr-only" aria-live="polite">

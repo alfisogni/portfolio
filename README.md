@@ -12,7 +12,7 @@ Sitio estático de una sola página con secciones de presentación, sobre mí, p
 
 - **Inicio** — Presentación, descripción profesional y descarga de CV
 - **Sobre mí** — Perfil, stack tecnológico y enfoque de trabajo
-- **Proyectos** — ClipFlow, Mystic Trading, Thot y Minerva con enlaces a demos
+- **Proyectos** — ClipFlow, Thot, Minerva y Mystic Trading con enlaces a demos
 - **Contacto** — Datos de contacto y formulario con envío por EmailJS
 
 ### Proyectos destacados

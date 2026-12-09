@@ -23,8 +23,8 @@ export function Work() {
       <div className="mx-auto max-w-5xl">
         <h2 className="font-display text-heading font-medium text-text">{copy.work.title}</h2>
 
-        <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2">
-          <Reveal as="article" className="card-1 p-card md:col-span-2 md:p-card-lg">
+        <div className="spotlight mt-10 grid gap-6 md:mt-14 md:grid-cols-2">
+          <Reveal as="article" className="spot card-1 p-card md:col-span-2 md:p-card-lg">
             <div className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
               <div className="flex flex-col">
                 <p className="text-xs font-medium tracking-[0.16em] text-accent uppercase">{featured.label}</p>
@@ -87,7 +87,7 @@ export function Work() {
           {projectMedia.map((project, index) => {
             const text = copy.work.projects[index]
             return (
-              <Reveal key={project.name} as="article" delay={(index % 2) * 80} className="card-2 flex flex-col p-4 md:p-5">
+              <Reveal key={project.name} as="article" delay={(index % 2) * 80} className="spot card-2 flex flex-col p-4 md:p-5">
                 <a
                   href={project.href}
                   target="_blank"

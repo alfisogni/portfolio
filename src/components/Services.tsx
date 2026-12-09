@@ -13,11 +13,11 @@ export function Services() {
 
   return (
     <section id="services" className="px-4 py-section md:px-6 md:py-section-lg">
-      <div className="mx-auto max-w-5xl">
+      <div className="spotlight mx-auto max-w-5xl">
         <h2 className="font-display text-heading font-medium text-text">{text.title}</h2>
         <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-3">
           {text.items.map((item, index) => (
-            <Reveal key={item.title} as="article" delay={index * 120} className="card-2 flex flex-col p-card">
+            <Reveal key={item.title} as="article" delay={index * 120} className="spot card-2 flex flex-col p-card">
               <h3 className="text-xl font-medium text-text">{item.title}</h3>
               <dl className="mt-5 space-y-4">
                 <div>
@@ -50,17 +50,17 @@ export function Services() {
         {/* Más allá de las tres ofertas: lo que también hace, y una puerta abierta para lo que no está. */}
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           <Reveal className="md:col-span-2">
-            <p className="text-xs font-medium tracking-[0.12em] text-faint uppercase">{text.alsoTitle}</p>
+            <p className="spot-dim text-xs font-medium tracking-[0.12em] text-faint uppercase">{text.alsoTitle}</p>
             <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {text.also.map((item) => (
-                <li key={item.title} className="border-l border-line pl-4">
+                <li key={item.title} className="spot-text border-l border-line pl-4">
                   <p className="text-base font-medium text-text">{item.title}</p>
                   <p className="mt-1 text-sm text-muted">{item.detail}</p>
                 </li>
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={120} className="flex flex-col rounded-card-2 border border-dashed border-accent/60 p-card">
+          <Reveal delay={120} className="spot flex flex-col rounded-card-2 border border-dashed border-accent/60 p-card">
             <h3 className="text-xl font-medium text-text">{text.openTitle}</h3>
             <p className="mt-3 text-body text-muted">{text.openBody}</p>
             <div className="mt-auto pt-6">

@@ -343,6 +343,68 @@ body {
   }
 }
 
+/*
+ * FOCO AL PASAR EL MOUSE. Dentro de un .spotlight, la card bajo el puntero queda con un
+ * brillo propio y las demás se oscurecen apenas. Va con pseudo-elementos y no con opacity
+ * de la card, porque la entrada (data-reveal) ya transiciona opacity y transform: tocarlos
+ * acá pisaría esa animación. .spot-text es la versión para ítems sin card (atenúa el texto).
+ * Solo con mouse: en táctil el hover queda pegado después de un toque.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .spot {
+    position: relative;
+  }
+
+  .spot::before,
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  /* Brillo propio: borde más claro, luz suave desde arriba y un halo del acento. */
+  .spot::before {
+    border: 1px solid rgb(255 255 255 / 0.26);
+    background: radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.06), transparent 60%);
+    box-shadow: 0 20px 50px -24px rgb(169 155 247 / 0.45);
+  }
+
+  /* Velo de las demás: el mismo tono del fondo, apenas. */
+  .spot::after {
+    background: rgb(5 4 8 / 0.32);
+  }
+
+  /*
+   * Un solo sistema por .spotlight: toques una card o un ítem, todo lo demás se oscurece igual.
+   * El velo de 0.32 deja el contenido de la card al ~68 %; el texto suelto baja a la misma
+   * opacidad, así una card y un ítem atenuados se ven igual de apagados.
+   */
+  .spotlight .spot:hover::before,
+  .spotlight:has(.spot:hover, .spot-text:hover) .spot:not(:hover)::after {
+    opacity: 1;
+  }
+
+  .spot-text,
+  .spot-dim {
+    transition:
+      opacity 250ms ease,
+      border-color 250ms ease;
+  }
+
+  /* Brillo propio del ítem sin card: su línea toma el acento. */
+  .spot-text:hover {
+    border-color: var(--color-accent);
+  }
+
+  .spotlight:has(.spot:hover, .spot-text:hover) :is(.spot-text, .spot-dim):not(:hover) {
+    opacity: 0.68;
+  }
+}
+
 .pressable:active {
   transform: scale(0.97);
   transition: transform 100ms ease-out;

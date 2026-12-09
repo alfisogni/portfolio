@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 import { projectMedia } from "../content.ts"
 import { useLocale } from "../locale.tsx"
 import { Reveal } from "../reveal.tsx"
+import { FlowDemo } from "./FlowDemo.tsx"
 
 /**
  * Trabajo: un caso destacado de experiencia profesional (card-1, sin imagen ni link: no se
@@ -67,8 +68,20 @@ export function Work() {
                     </dd>
                   </div>
                 ))}
+                {/* Cifras reales: solo las que Luca confirma en content.ts. Vacío = no se dibuja. */}
+                {featured.metrics.length > 0 ? (
+                  <div className="flex flex-wrap gap-x-8 gap-y-4 pt-1">
+                    {featured.metrics.map((metric) => (
+                      <div key={metric.label} className="flex flex-col">
+                        <dt className="order-2 mt-1 text-xs text-faint">{metric.label}</dt>
+                        <dd className="order-1 font-display text-3xl text-text">{metric.value}</dd>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </dl>
             </div>
+            <FlowDemo />
           </Reveal>
 
           {projectMedia.map((project, index) => {

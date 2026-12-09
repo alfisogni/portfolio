@@ -17,6 +17,7 @@ export function Navbar() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const links = [
+    { href: "#services", label: copy.nav.services },
     { href: "#work", label: copy.nav.work },
     { href: "#about", label: copy.nav.about },
     { href: "#contact", label: copy.nav.contact },

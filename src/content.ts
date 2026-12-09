@@ -58,6 +58,7 @@ export const cvHref = "/Fisogni_Luca_Alejandro_CV.pdf"
 
 type Copy = {
   nav: {
+    services: string
     work: string
     about: string
     contact: string
@@ -91,6 +92,21 @@ type Copy = {
     aiAgents: string
     techHint: string
   }
+  /** Servicios: cada tarjeta va de problema a qué hago a resultado. El enlace lleva a Contacto con `message` ya escrito. */
+  services: {
+    title: string
+    problemLabel: string
+    doLabel: string
+    resultLabel: string
+    items: { title: string; problem: string; does: string; result: string; cta: string; message: string }[]
+    /** Lo que Luca también hace, más allá de las tres ofertas. Cada uno lo confirmó él. */
+    alsoTitle: string
+    also: { title: string; detail: string }[]
+    openTitle: string
+    openBody: string
+    openCta: string
+    openMessage: string
+  }
   work: {
     title: string
     demo: string
@@ -114,7 +130,32 @@ type Copy = {
       problem: string | null
       decision: string | null
       result: string | null
+      /**
+       * Cifras reales del caso. Vacío = no se muestra nada. Solo cifras que Luca confirme;
+       * nunca se completa con números inventados ni con los de la demo.
+       */
+      metrics: { value: string; label: string }[]
       tags: string[]
+      /** Mini demo del análisis de flujo. Todo lo que dibuja es ficticio (ver FlowDemo.tsx). */
+      demo: {
+        badge: string
+        title: string
+        note: string
+        cycleTitle: string
+        cycleAxis: string
+        days: string
+        weeklyTitle: string
+        created: string
+        closed: string
+        week: string
+        loadTitle: string
+        loadNote: string
+        kpiClosed: string
+        kpiCycle: string
+        kpiOpen: string
+        kpiPace: string
+        perWeek: string
+      }
     }
   }
   contactSection: {
@@ -144,6 +185,7 @@ type Copy = {
 export const copy: Record<Locale, Copy> = {
   es: {
     nav: {
+      services: "Servicios",
       work: "Trabajo",
       about: "Sobre mí",
       contact: "Contacto",
@@ -185,6 +227,49 @@ export const copy: Record<Locale, Copy> = {
       aiAgents: "Agentes de IA",
       techHint: "Arrastrá para girar",
     },
+    services: {
+      title: "Servicios",
+      problemLabel: "Problema",
+      doLabel: "Qué hago",
+      resultLabel: "Resultado",
+      items: [
+        {
+          title: "Diagnóstico de flujo de trabajo",
+          problem: "No sabés dónde se atasca tu equipo ni cuánto tarda realmente en cerrar el trabajo.",
+          does: "Tomo tus tareas (Planner, Excel, DevOps, Jira o Trello) y te muestro tiempo de ciclo, trabajo antiguo, carga por persona y pronóstico.",
+          result: "Decisiones con datos, en pocos días.",
+          cta: "Pedí tu diagnóstico",
+          message: "Hola Luca, quiero pedir un diagnóstico de flujo de trabajo para mi equipo.",
+        },
+        {
+          title: "Sistema de gestión a medida",
+          problem: "Tareas repartidas en varias plataformas, equipos desbordados, ausencias y aprobaciones en Excel o WhatsApp.",
+          does: "Un tablero único con horas, plantillas, métricas, ausencias, feriados y flujo de aprobación de formaciones.",
+          result: "Trazabilidad de cada tarea y proyecto, y un equipo que sabe qué hacer.",
+          cta: "Quiero algo así",
+          message: "Hola Luca, me interesa un sistema de gestión a medida para mi equipo.",
+        },
+        {
+          title: "Asistente de IA que conoce tu empresa",
+          problem: "La información está en documentos que nadie encuentra.",
+          does: "Un asistente conectado a tus documentos, que corre en tu propia infraestructura, y opcionalmente un asistente que arma el plan del día.",
+          result: "Respuestas al instante y datos que no salen de tu empresa.",
+          cta: "Quiero algo así",
+          message: "Hola Luca, me interesa un asistente de IA conectado a los documentos de mi empresa.",
+        },
+      ],
+      alsoTitle: "También hago",
+      also: [
+        { title: "Automatizaciones", detail: "Flujos con n8n e integración entre sistemas para sacarle trabajo manual al equipo." },
+        { title: "Apps web a medida", detail: "Plataformas en React, TypeScript y Node, de punta a punta." },
+        { title: "Microsoft 365 y Azure", detail: "Integraciones con SharePoint, Graph, Planner, DevOps e identidad de Azure." },
+        { title: "Contenido con IA", detail: "Documentación generada automáticamente y clips de video con IA." },
+      ],
+      openTitle: "¿Tenés otra cosa en mente?",
+      openBody: "Si no está en la lista, contame el problema. Lo más probable es que se pueda resolver.",
+      openCta: "Contame",
+      openMessage: "Hola Luca, tengo otra idea y quiero contarte:",
+    },
     work: {
       title: "Proyectos",
       demo: "Ver demo",
@@ -224,12 +309,34 @@ export const copy: Record<Locale, Copy> = {
       stackLabel: "Stack",
       missing: "Pendiente: texto de Luca",
       problem:
-        "Las tareas estaban repartidas en varias plataformas, sin una vista única. El equipo trabajaba con la incertidumbre de no saber con claridad qué había que hacer, quién lo tenía y qué estaba por vencer.",
+        "Las tareas de Marketing y Desarrollo estaban repartidas en varias plataformas, sin una vista única. El equipo trabajaba sin saber con claridad qué había que hacer, quién lo tenía y qué estaba por vencer.",
       decision:
         "Un solo tablero, sincronizado donde hace falta. SharePoint es la única fuente de verdad, sin base de datos propia: el frontend habla directo con Microsoft Graph y un backend mínimo atiende solo los webhooks de Azure DevOps y los trabajos de sincronización. Tomé estas decisiones de arquitectura y aprendí Azure en el camino: identidad, Key Vault y Graph.",
       result:
-        "Más de dos meses en uso por equipos enteros. Trabajo más organizado y trackeado, con mejoras de productividad y de orden, y se terminó la incertidumbre de tener las tareas repartidas en varias plataformas. Las devoluciones son positivas y lo que piden son ajustes menores, como textos o campos nuevos.",
+        "Más de dos meses en uso por equipos enteros. Trabajo más organizado y trackeado, con mejoras de productividad y de orden, y se terminó la incertidumbre de tener las tareas repartidas en varias plataformas. Las devoluciones son positivas: lo que piden son ajustes menores, como textos o campos nuevos.",
+      // TODO(Luca): sumá acá las cifras reales una vez confirmadas, con la forma
+      // { value: "…", label: "…" }. Vacío no muestra nada. Nunca los números de la demo.
+      metrics: [],
       tags: ["React", "TypeScript", "Ant Design", "MSAL", "Microsoft Graph", "SharePoint", "Azure DevOps", "Microsoft Planner", "Node.js", "Express"],
+      demo: {
+        badge: "Datos de ejemplo",
+        title: "Así se ve el análisis de flujo",
+        note: "Personas, tareas y números inventados para mostrar la pantalla. No son datos del proyecto.",
+        cycleTitle: "Tiempo de ciclo por tarea cerrada",
+        cycleAxis: "días",
+        days: "días",
+        weeklyTitle: "Creadas vs. cerradas por semana",
+        created: "Creadas",
+        closed: "Cerradas",
+        week: "S",
+        loadTitle: "Tareas abiertas por persona",
+        loadNote: "Sirve para ver quién viene más cargada, no para rankear.",
+        kpiClosed: "Tareas cerradas",
+        kpiCycle: "Tiempo de ciclo p85",
+        kpiOpen: "Abiertas hoy",
+        kpiPace: "Ritmo",
+        perWeek: "/sem",
+      },
     },
     },
     contactSection: {
@@ -257,6 +364,7 @@ export const copy: Record<Locale, Copy> = {
   },
   en: {
     nav: {
+      services: "Services",
       work: "Work",
       about: "About",
       contact: "Contact",
@@ -298,6 +406,49 @@ export const copy: Record<Locale, Copy> = {
       aiAgents: "AI Agents",
       techHint: "Drag to rotate",
     },
+    services: {
+      title: "Services",
+      problemLabel: "Problem",
+      doLabel: "What I do",
+      resultLabel: "Result",
+      items: [
+        {
+          title: "Workflow diagnosis",
+          problem: "You don't know where your team gets stuck or how long it really takes to finish work.",
+          does: "I take your tasks (Planner, Excel, DevOps, Jira or Trello) and show you cycle time, aging work, load per person and a forecast.",
+          result: "Decisions backed by data, in a few days.",
+          cta: "Request your diagnosis",
+          message: "Hi Luca, I'd like to request a workflow diagnosis for my team.",
+        },
+        {
+          title: "Custom management system",
+          problem: "Tasks spread across several platforms, overloaded teams, absences and approvals in Excel or WhatsApp.",
+          does: "A single board with hours, templates, metrics, absences, holidays and an approval flow for trainings.",
+          result: "Traceability for every task and project, and a team that knows what to do.",
+          cta: "I want something like this",
+          message: "Hi Luca, I'm interested in a custom management system for my team.",
+        },
+        {
+          title: "An AI assistant that knows your company",
+          problem: "The information lives in documents nobody can find.",
+          does: "An assistant connected to your documents, running on your own infrastructure, and optionally an assistant that builds the plan for the day.",
+          result: "Instant answers, and data that never leaves your company.",
+          cta: "I want something like this",
+          message: "Hi Luca, I'm interested in an AI assistant connected to my company's documents.",
+        },
+      ],
+      alsoTitle: "I also do",
+      also: [
+        { title: "Automation", detail: "n8n workflows and integrations between systems that take manual work off the team." },
+        { title: "Custom web apps", detail: "Platforms in React, TypeScript and Node, end to end." },
+        { title: "Microsoft 365 and Azure", detail: "Integrations with SharePoint, Graph, Planner, DevOps and Azure identity." },
+        { title: "AI content", detail: "Automatically generated documentation and AI video clips." },
+      ],
+      openTitle: "Something else in mind?",
+      openBody: "If it isn't on the list, tell me the problem. Chances are it can be solved.",
+      openCta: "Tell me",
+      openMessage: "Hi Luca, I have another idea I'd like to tell you about:",
+    },
     work: {
       title: "Projects",
       demo: "View demo",
@@ -337,12 +488,33 @@ export const copy: Record<Locale, Copy> = {
       stackLabel: "Stack",
       missing: "Pending: text from Luca",
       problem:
-        "Tasks were spread across several platforms with no single view. The team worked with the uncertainty of not knowing clearly what had to be done, who owned it and what was about to be due.",
+        "Marketing and Development tasks were spread across several platforms with no single view. The team worked without knowing clearly what had to be done, who owned it and what was about to be due.",
       decision:
         "One board, synced where it is needed. SharePoint is the single source of truth, with no database of its own: the frontend talks straight to Microsoft Graph, and a minimal backend handles only Azure DevOps webhooks and the sync jobs. I made these architecture decisions and learned Azure along the way: identity, Key Vault and Graph.",
       result:
-        "More than two months in use by whole teams. Work is better organized and tracked, with gains in productivity and order, and an end to the uncertainty of having tasks spread across several platforms. Feedback is positive, and what they ask for are minor tweaks, such as text or new fields.",
+        "More than two months in use by whole teams. Work is better organized and tracked, with gains in productivity and order, and an end to the uncertainty of having tasks spread across several platforms. Feedback is positive: what they ask for are minor tweaks, such as text or new fields.",
+      // TODO(Luca): the same real figures as in ES, once confirmed. Empty shows nothing.
+      metrics: [],
       tags: ["React", "TypeScript", "Ant Design", "MSAL", "Microsoft Graph", "SharePoint", "Azure DevOps", "Microsoft Planner", "Node.js", "Express"],
+      demo: {
+        badge: "Sample data",
+        title: "What the flow analytics look like",
+        note: "People, tasks and numbers are made up to show the screen. They are not project data.",
+        cycleTitle: "Cycle time per closed task",
+        cycleAxis: "days",
+        days: "days",
+        weeklyTitle: "Created vs. closed per week",
+        created: "Created",
+        closed: "Closed",
+        week: "W",
+        loadTitle: "Open tasks per person",
+        loadNote: "Shows who is carrying the most, not a ranking.",
+        kpiClosed: "Tasks closed",
+        kpiCycle: "Cycle time p85",
+        kpiOpen: "Open today",
+        kpiPace: "Pace",
+        perWeek: "/wk",
+      },
     },
     },
     contactSection: {

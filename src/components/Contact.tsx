@@ -4,6 +4,7 @@ import { contact } from "../content.ts"
 import { cooldownLeft, looksLikeBot, markSent } from "../antispam.ts"
 import { sendContactForm } from "../email.ts"
 import { useLocale } from "../locale.tsx"
+import { onPrefillContact } from "../prefill.ts"
 import { Reveal } from "../reveal.tsx"
 
 type Status = "idle" | "sending" | "sent" | "error"
@@ -25,6 +26,19 @@ export function Contact() {
   useEffect(() => {
     openedAt.current = Date.now()
   }, [])
+  // Mensaje puesto por un enlace de Servicios. Se reemplaza solo si la persona no lo tocó.
+  const message = useRef<HTMLTextAreaElement>(null)
+  const lastPrefill = useRef("")
+  useEffect(
+    () =>
+      onPrefillContact((text) => {
+        const field = message.current
+        if (!field || (field.value.trim() !== "" && field.value !== lastPrefill.current)) return
+        field.value = text
+        lastPrefill.current = text
+      }),
+    [],
+  )
   const ids = { name: `${uid}-name`, email: `${uid}-email`, message: `${uid}-message`, error: `${uid}-error` }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -121,6 +135,7 @@ export function Contact() {
             <div className="flex flex-col gap-2 text-sm text-muted">
               <label htmlFor={ids.message}>{text.messageLabel}</label>
               <textarea
+                ref={message}
                 id={ids.message}
                 name="message"
                 required

@@ -5,6 +5,7 @@ import { BackgroundVideo } from "./components/BackgroundVideo.tsx"
 import { Contact } from "./components/Contact.tsx"
 import { Hero } from "./components/Hero.tsx"
 import { Navbar } from "./components/Navbar.tsx"
+import { Services } from "./components/Services.tsx"
 import { Work } from "./components/Work.tsx"
 import { LocaleFade, LocaleProvider } from "./locale.tsx"
 import { VideoProvider } from "./video.tsx"
@@ -27,6 +28,7 @@ export default function App() {
               <section className="flex min-h-full flex-col">
                 <Hero />
               </section>
+              <Services />
               <About />
               <Work />
               <Contact />

@@ -119,8 +119,17 @@ export function Hero() {
             Luca Alejandro Fisogni
           </motion.h1>
           <motion.p
-            className="mb-6 w-full bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text font-medium tracking-[-0.02em] text-transparent"
-            style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.35rem, 7.4vw, 6.25rem)", lineHeight: 1.08 }}
+            className="w-full bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text font-medium tracking-[-0.02em] text-transparent"
+            // bg-clip-text solo pinta dentro de la caja: con line-height 1.08 la cola de la "g" queda
+            // afuera y se corta. El padding agranda la caja hacia abajo y el margen lo descuenta,
+            // así nada de lo que sigue se mueve.
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(2.35rem, 7.4vw, 6.25rem)",
+              lineHeight: 1.08,
+              paddingBottom: "0.1em",
+              marginBottom: "calc(1.5rem - 0.1em)",
+            }}
             initial={enter}
             animate={shown}
             transition={enterTransition}

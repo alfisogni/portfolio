@@ -40,6 +40,17 @@
   --radius-media: 12px; /* imágenes dentro de tarjetas */
 }
 
+/*
+ * Tailwind v4 dejó los botones con cursor por defecto (los links ya tienen la mano).
+ * En la capa base, para que una clase como disabled:cursor-wait la siga pisando.
+ */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
 :root {
   --background: var(--color-ink);
   --foreground: var(--color-text);

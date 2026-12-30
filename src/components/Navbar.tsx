@@ -142,7 +142,7 @@ export function Navbar() {
           <motion.div
             ref={panel}
             id="mobile-menu"
-            className="absolute inset-x-3 top-full z-40 mt-1 lg:hidden"
+            className="absolute inset-x-3 top-full z-40 mt-1 sm:left-auto sm:w-60 lg:hidden"
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}

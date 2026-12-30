@@ -24,7 +24,7 @@ export const technologies = [
   "HTML/CSS",
 ]
 
-/** Proyecto personal que va en grande, debajo del caso destacado. Los textos están en copy.work.personal. */
+/** Proyecto personal que va a la par del caso destacado. Los textos están en copy.work.personal. */
 export const personal = {
   name: "NANA",
   caseHref: "https://nana-mates.vercel.app/branding/",
@@ -166,6 +166,8 @@ type Copy = {
       includesLabel: string
       includes: string[]
       stackLabel: string
+      openCase: string
+      closeCase: string
       missing: string
       problem: string | null
       decision: string | null
@@ -335,6 +337,8 @@ export const copy: Record<Locale, Copy> = {
       includesLabel: "Qué incluye",
       includes: ["Tablero y lista por estado", "Resumen y KPIs por proyecto", "Análisis de flujo y pronóstico", "Noah, asistente de IA", "Épicas y tareas hijas", "Registro y estadísticas de horas", "Calendario", "Versión móvil"],
       stackLabel: "Stack",
+      openCase: "Ver el caso completo",
+      closeCase: "Cerrar el caso",
       missing: "Pendiente: texto de Luca",
       problem:
         "Las tareas de Marketing y Desarrollo estaban repartidas en varias plataformas, sin una vista única. El equipo trabajaba sin saber con claridad qué había que hacer, quién lo tenía y qué estaba por vencer.",
@@ -502,6 +506,8 @@ export const copy: Record<Locale, Copy> = {
       includesLabel: "What it includes",
       includes: ["Board and list by status", "Project summary and KPIs", "Flow analytics and forecast", "Noah, AI assistant", "Epics and child tasks", "Time tracking and hour stats", "Calendar", "Mobile version"],
       stackLabel: "Stack",
+      openCase: "View the full case",
+      closeCase: "Close the case",
       missing: "Pending: text from Luca",
       problem:
         "Marketing and Development tasks were spread across several platforms with no single view. The team worked without knowing clearly what had to be done, who owned it and what was about to be due.",

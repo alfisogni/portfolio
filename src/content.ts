@@ -24,26 +24,56 @@ export const technologies = [
   "HTML/CSS",
 ]
 
-export const projectMedia = [
+/** Proyecto personal que va en grande, debajo del caso destacado. Los textos están en copy.work.personal. */
+export const personal = {
+  name: "NANA",
+  caseHref: "https://nana-mates.vercel.app/branding/",
+  siteHref: "https://nana-mates.vercel.app",
+  image: "/projects/nana.webp",
+  imageMobile: "/projects/nana-mobile.webp",
+}
+
+/** Otros proyectos, en lista compacta. Para sacar uno, borrar su bloque: el texto va junto. */
+export const otherProjects: { name: string; href: string; image: string; stack: string; description: Record<Locale, string> }[] = [
   {
     name: "ClipFlow",
     href: "https://clip-flow-studio.vercel.app",
     image: "/projects/clipflow.webp",
+    stack: "React, TypeScript, Supabase, Cloudinary, Gemini AI",
+    description: {
+      es: "Generador de clips para creadores: a partir de un MP4, la IA propone cortes, títulos y descripciones.",
+      en: "Clip generator for creators: from an MP4, the AI suggests cuts, titles and descriptions.",
+    },
   },
   {
     name: "Thot",
     href: "https://thot-scout-sys.vercel.app/login",
     image: "/projects/thot.webp",
+    stack: "Node.js, Express, PostgreSQL, React, TypeScript",
+    description: {
+      es: "Gestión de objetivos para equipos: divide metas en subtareas y muestra el avance general.",
+      en: "Goal management for teams: breaks goals into subtasks and shows overall progress.",
+    },
   },
   {
     name: "Minerva",
     href: "https://minerva-nine-xi.vercel.app",
     image: "/projects/minerva.webp",
+    stack: "React, TypeScript, Ant Design",
+    description: {
+      es: "Documentación técnica con IA: procesa archivos de un proyecto y genera un Word estructurado.",
+      en: "Technical documentation with AI: processes project files and generates a structured Word document.",
+    },
   },
   {
     name: "Mystic Trading",
     href: "https://mystic-trading.vercel.app",
     image: "/projects/mystic.jpeg",
+    stack: "React, TypeScript, Tailwind CSS, shadcn/ui",
+    description: {
+      es: "Landing para una comunidad de trading, con sistema de temas y formularios validados.",
+      en: "Landing for a trading community, with a theme system and validated forms.",
+    },
   },
 ]
 
@@ -111,8 +141,16 @@ type Copy = {
   }
   work: {
     title: string
-    demo: string
-    projects: { description: string; tags: string[] }[]
+    others: string
+    personal: {
+      label: string
+      tagline: string
+      description: string
+      alt: string
+      caseLink: string
+      siteLink: string
+      tags: string[]
+    }
     /**
      * Caso de estudio del proyecto destacado. Cada campo es texto de Luca o null.
      * null muestra un marcador visible en la página; nunca se rellena con texto inventado.
@@ -274,29 +312,17 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: "Proyectos",
-      demo: "Ver demo",
-      projects: [
-        {
-          description:
-            "Generador de clips para creadores: subí un MP4, la IA genera timestamps, títulos y descripciones; se procesan los clips vía Cloudinary y se entregan con signed URLs.",
-          tags: ["React", "TypeScript", "Supabase", "Cloudinary", "Gemini AI"],
-        },
-        {
-          description:
-            "Plataforma de gestión de objetivos orientada a equipos construida sobre arquitectura desacoplada, diseñada para planificar, ejecutar y monitorear el progreso de forma estructurada. Permite descomponer metas en subtareas, centralizar la colaboración y visualizar el estado general.",
-          tags: ["Node.js", "Express", "PostgreSQL", "React", "TypeScript", "Ant Design", "JWT"],
-        },
-        {
-          description:
-            "Sistema de automatización de documentación técnica con IA. Procesa múltiples archivos de proyecto, genera documentos Word estructurados con 12 secciones, gestión de versiones e historial de actividad.",
-          tags: ["React", "TypeScript", "Ant Design", "Integración con IA", "Automatización de documentos"],
-        },
-        {
-          description:
-            "Landing para una comunidad de trading, con componentes reutilizables, sistema de temas, secciones dinámicas y formularios validados.",
-          tags: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
-        },
-      ],
+      others: "Otros proyectos",
+      personal: {
+        label: "Proyecto personal",
+        tagline: "Identidad de marca y web en 3D",
+        description:
+          "Marca ficticia de termos y mates inspirada en el manga NANA. Incluye el sistema completo: idea, logo, patrones, packaging, gráfica y manual. En la web, la colección se gira en 3D y se personaliza con un nombre.",
+        alt: "Logo de NANA, caja con un ojo troquelado y termo del diseño Estrella",
+        caseLink: "Ver el caso",
+        siteLink: "Ver la web en 3D",
+        tags: ["Branding", "Blender", "Three.js", "JavaScript", "Vite"],
+      },
     featured: {
       name: "Sisifo",
       label: "Caso destacado",
@@ -453,29 +479,17 @@ export const copy: Record<Locale, Copy> = {
     },
     work: {
       title: "Projects",
-      demo: "View demo",
-      projects: [
-        {
-          description:
-            "Clip generator for creators: upload an MP4, the AI produces timestamps, titles, and descriptions; clips are processed through Cloudinary and delivered with signed URLs.",
-          tags: ["React", "TypeScript", "Supabase", "Cloudinary", "Gemini AI"],
-        },
-        {
-          description:
-            "Goal-management platform for teams, built on a decoupled architecture, designed to plan, run, and monitor progress in a structured way. It breaks goals into subtasks, centralizes collaboration, and shows overall status.",
-          tags: ["Node.js", "Express", "PostgreSQL", "React", "TypeScript", "Ant Design", "JWT"],
-        },
-        {
-          description:
-            "Technical-documentation automation with AI. It processes multiple project files, generates structured Word documents with 12 sections, and keeps version history and an activity log.",
-          tags: ["React", "TypeScript", "Ant Design", "AI Integration", "Document automation"],
-        },
-        {
-          description:
-            "Landing for a trading community, with reusable components, a theme system, dynamic sections, and validated forms.",
-          tags: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
-        },
-      ],
+      others: "Other projects",
+      personal: {
+        label: "Personal project",
+        tagline: "Brand identity and 3D website",
+        description:
+          "Fictional thermos and mate brand inspired by the manga NANA. It covers the full system: concept, logo, patterns, packaging, graphics and guidelines. On the website, the collection rotates in 3D and can be personalized with a name.",
+        alt: "NANA logo, box with a die-cut eye and thermos from the Estrella design",
+        caseLink: "View the case (Spanish)",
+        siteLink: "View the 3D website",
+        tags: ["Branding", "Blender", "Three.js", "JavaScript", "Vite"],
+      },
     featured: {
       name: "Sisifo",
       label: "Featured case",

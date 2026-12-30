@@ -1,16 +1,17 @@
 import { ArrowUpRight } from "lucide-react"
-import { projectMedia } from "../content.ts"
+import { otherProjects, personal } from "../content.ts"
 import { useLocale } from "../locale.tsx"
 import { Reveal } from "../reveal.tsx"
 import { FlowDemo } from "./FlowDemo.tsx"
 
 /**
  * Trabajo: un caso destacado de experiencia profesional (card-1, sin imagen ni link: no se
- * muestran capturas ni marcas de terceros) y debajo los proyectos propios en tarjetas compactas (card-2).
+ * muestran capturas ni marcas de terceros), NANA a todo el ancho (card-2) y el resto en una lista compacta.
  */
 export function Work() {
-  const { copy } = useLocale()
+  const { copy, locale } = useLocale()
   const featured = copy.work.featured
+  const nana = copy.work.personal
 
   const caseBlocks = [
     { label: featured.problemLabel, body: featured.problem },
@@ -84,49 +85,86 @@ export function Work() {
             <FlowDemo />
           </Reveal>
 
-          {projectMedia.map((project, index) => {
-            const text = copy.work.projects[index]
-            return (
-              <Reveal key={project.name} as="article" delay={(index % 2) * 80} className="spot card-2 flex flex-col p-4 md:p-5">
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${project.name} — ${copy.work.demo}`}
-                  className="pressable block overflow-hidden rounded-media"
-                >
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    src={project.image}
-                    alt={project.name}
-                    className="aspect-video w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </a>
-                <h3 className="mt-5 text-xl font-medium text-text">{project.name}</h3>
-                <p className="mt-2 text-body text-muted">{text.description}</p>
+          <Reveal as="article" className="spot card-2 p-4 md:col-span-2 md:p-5">
+            <a href={personal.caseHref} target="_blank" rel="noreferrer" className="pressable block overflow-hidden rounded-media">
+              <picture>
+                <source media="(max-width: 767px)" srcSet={personal.imageMobile} width={800} height={880} />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={personal.image}
+                  alt={nana.alt}
+                  width={1280}
+                  height={600}
+                  className="h-auto w-full transition-transform duration-500 hover:scale-[1.03]"
+                />
+              </picture>
+            </a>
+            <div className="grid gap-6 px-2 pt-6 pb-2 md:grid-cols-[1fr_1.1fr] md:gap-12 md:px-5 md:pt-8 md:pb-5">
+              <div>
+                <p className="text-xs font-medium tracking-[0.16em] text-accent uppercase">{nana.label}</p>
+                <h3 className="mt-3 font-display text-heading font-medium text-text">{personal.name}</h3>
+                <p className="mt-1 text-lg text-text">{nana.tagline}</p>
+              </div>
+              <div>
+                <p className="text-body text-muted">{nana.description}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {text.tags.map((tag) => (
+                  {nana.tags.map((tag) => (
                     <li key={tag} className="chip px-3 py-1 text-xs text-muted">
                       {tag}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto pt-4">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pressable inline-flex h-11 items-center gap-1.5 text-sm font-medium text-muted transition-colors duration-300 hover:text-text"
-                  >
-                    {copy.work.demo}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                <div className="mt-4 flex flex-wrap gap-x-6">
+                  {[
+                    { href: personal.caseHref, label: nana.caseLink, tone: "text-text" },
+                    { href: personal.siteHref, label: nana.siteLink, tone: "text-muted hover:text-text" },
+                  ].map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`pressable inline-flex h-11 items-center gap-1.5 text-sm font-medium transition-colors duration-300 ${link.tone}`}
+                    >
+                      {link.label}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
-              </Reveal>
-            )
-          })}
+              </div>
+            </div>
+          </Reveal>
         </div>
+
+        {otherProjects.length > 0 ? (
+          <Reveal className="mt-14 md:mt-20">
+            <h3 className="text-xl font-medium text-text">{copy.work.others}</h3>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {otherProjects.map((project) => (
+                <li key={project.name}>
+                  <a href={project.href} target="_blank" rel="noreferrer" className="pressable group flex items-center gap-4 py-4 md:gap-6">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={project.image}
+                      alt=""
+                      className="aspect-video w-24 shrink-0 rounded-media object-cover md:w-36"
+                    />
+                    <span className="min-w-0 flex-1 md:grid md:grid-cols-[10rem_1fr] md:items-baseline md:gap-6">
+                      <span className="block font-medium text-text">{project.name}</span>
+                      <span className="mt-1 block md:mt-0">
+                        <span className="block text-sm text-muted">{project.description[locale]}</span>
+                        <span className="mt-1 hidden text-xs text-faint md:block">{project.stack}</span>
+                      </span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-colors duration-300 group-hover:text-text" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ) : null}
       </div>
     </section>
   )

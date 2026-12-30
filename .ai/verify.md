@@ -25,7 +25,7 @@ http://127.0.0.1:5179/ at 390 and at 1024.
 - After a jump to #contact no [data-reveal] stays pending
 - Reduced motion (emulated): .page-scroll has no lenis class, pending count is 0
 - Do not run a regex over index.css that spans blocks. It once ate the reduced-transparency block. Run npm run build after any CSS edit
-- Work: one wide featured card and four compact cards (2x2) at 1024; all stack at 375 with no overflow
+- Work: Sisifo card, then NANA full width, then the Otros proyectos list. At 375 NANA loads nana-mobile.webp and nothing overflows
 - Page text must not contain the name of any employer or client. The authorized project name Sisifo is allowed. Keep the list of names to avoid outside this public repo and check against it by hand
 - Every link and button is 44x44 or more at 375 and at 1440
 - Before any deploy: document.querySelectorAll('[data-placeholder]').length must be 0

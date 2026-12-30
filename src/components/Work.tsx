@@ -178,8 +178,8 @@ export function Work() {
             <h3 className="text-xl font-medium text-text">{copy.work.others}</h3>
             <ul className="spotlight mt-4 divide-y divide-line border-y border-line">
               {otherProjects.map((project) => (
-                <li key={project.name} className="spot-text">
-                  <a href={project.href} target="_blank" rel="noreferrer" className="pressable group flex items-center gap-4 py-4 md:gap-6">
+                <li key={project.name} className="spot-text spot-row">
+                  <a href={project.href} target="_blank" rel="noreferrer" data-cursor="row" className="pressable group flex items-center gap-4 py-4 md:gap-6">
                     <img
                       loading="lazy"
                       decoding="async"
@@ -194,7 +194,13 @@ export function Work() {
                         <span className="mt-1 hidden text-xs text-faint md:block">{project.stack}</span>
                       </span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent" aria-hidden="true" />
+                    <span
+                      data-cursor="hug"
+                      aria-hidden="true"
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-ink group-focus-visible:border-accent group-focus-visible:bg-accent group-focus-visible:text-ink"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
                   </a>
                 </li>
               ))}

@@ -8,6 +8,8 @@ import { useEffect, useRef } from "react"
  * - idle: punto + aro. El aro se estira en la dirección del movimiento y vuelve al frenar.
  * - hug: abraza botones y enlaces chicos con su misma forma.
  * - media: sobre imágenes enlazadas (no en filas con miniatura: taparía el texto), aro grande relleno con una flecha que entra hacia donde apunta.
+ * - row: sobre filas enlazadas ([data-cursor="row"]), el aro crece y se tiñe sin tapar el texto. La flecha
+ *   de la fila ([data-cursor="hug"]) se abraza como un botón.
  * - lens: sobre los títulos, aro grande que aclara lo que tiene debajo.
  * - chart: sobre los gráficos de la demo, una mira de datos.
  * - grab: sobre la esfera, aro punteado que gira; al arrastrar se cierra.
@@ -30,23 +32,26 @@ const LENS = 'h1, h2, [data-cursor="lens"]'
 
 const RING = 32 // aro en reposo
 // hug cae acá solo si el elemento abrazado desapareció: vuelve al tamaño de reposo.
-const SIZE = { text: 8, grab: 46, grabbing: 18, lens: 84, chart: 26, media: 76, hug: RING }
+const SIZE = { text: 8, grab: 46, grabbing: 18, lens: 84, chart: 26, media: 76, row: 48, hug: RING }
 const HUG_PAD = 6 // aire entre el aro y el elemento abrazado
 const HUG_MAX = { w: 360, h: 140 } // más grande que esto es una card o una imagen: no se abraza
 const MEDIA_FILL = 0.8 // la imagen tiene que ocupar casi todo el enlace para usar el modo media
 const PRESS = 0.85 // escala del aro al hacer clic
 const STRETCH_MAX = 0.45 // cuánto se puede estirar el aro por velocidad
 
-type Mode = "idle" | "hug" | "media" | "lens" | "chart" | "grab" | "text"
+type Mode = "idle" | "hug" | "media" | "row" | "lens" | "chart" | "grab" | "text"
 
 function pick(target: EventTarget | null): { mode: Mode; el: HTMLElement | null } {
   if (!(target instanceof Element)) return { mode: "idle", el: null }
   const text = target.closest<HTMLElement>(TEXT)
   if (text) return { mode: "text", el: text }
+  const hug = target.closest<HTMLElement>('[data-cursor="hug"]')
+  if (hug) return { mode: "hug", el: hug }
   const interactive = target.closest<HTMLElement>(INTERACTIVE)
   if (interactive) {
     const rect = interactive.getBoundingClientRect()
     if (rect.width <= HUG_MAX.w && rect.height <= HUG_MAX.h) return { mode: "hug", el: interactive }
+    if (interactive.matches('[data-cursor="row"]')) return { mode: "row", el: null }
     const media = interactive.querySelector("img, video")
     if (media && media.getBoundingClientRect().width >= rect.width * MEDIA_FILL) return { mode: "media", el: null }
     return { mode: "idle", el: null }

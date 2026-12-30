@@ -384,6 +384,28 @@ body {
     box-shadow: 0 20px 50px -24px rgb(169 155 247 / 0.45);
   }
 
+  /* La misma luz para una fila de lista: una caja entre las dos líneas, apenas más ancha que el texto. */
+  .spot-row {
+    position: relative;
+  }
+
+  .spot-row::before {
+    content: "";
+    position: absolute;
+    inset: 5px -16px;
+    border: 1px solid rgb(255 255 255 / 0.26);
+    border-radius: var(--radius-card-2);
+    background: radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.06), transparent 60%);
+    box-shadow: 0 20px 50px -24px rgb(169 155 247 / 0.45);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .spot-row:is(:hover, :has(:focus-visible))::before {
+    opacity: 1;
+  }
+
   /* Velo de las demás: el mismo tono del fondo, apenas. */
   .spot::after {
     background: rgb(5 4 8 / 0.32);
@@ -407,7 +429,7 @@ body {
   }
 
   /* Brillo propio del ítem sin card: su línea toma el acento. */
-  .spot-text:hover {
+  .spot-text:not(.spot-row):hover {
     border-color: var(--color-accent);
   }
 
@@ -515,8 +537,9 @@ body {
   background: var(--color-accent);
 }
 
-/* Sobre una imagen la flecha ocupa el centro: el punto se apaga. */
-.cursor-dot[data-mode="media"] > span {
+/* Sobre una imagen, o sobre la flecha de una fila, la flecha ocupa el centro: el punto se apaga. */
+.cursor-dot[data-mode="media"] > span,
+html:has([data-cursor="hug"]:hover) .cursor-dot[data-mode="hug"] > span {
   scale: 0;
   opacity: 0;
 }
@@ -541,6 +564,12 @@ body {
 .cursor-ring[data-mode="hug"] {
   border-color: var(--color-accent);
   background-color: rgb(169 155 247 / 0.1);
+}
+
+/* Fila enlazada: el aro crece y se tiñe apenas; el texto de abajo se sigue leyendo. */
+.cursor-ring[data-mode="row"] {
+  border-color: var(--color-accent);
+  background-color: rgb(169 155 247 / 0.14);
 }
 
 .cursor-ring[data-mode="text"] {

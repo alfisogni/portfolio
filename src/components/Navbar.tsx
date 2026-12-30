@@ -43,7 +43,7 @@ export function Navbar() {
       if (!panel.current?.contains(target) && !menuButton.current?.contains(target)) setOpen(false)
     }
     // Si la ventana pasa a escritorio, el panel no tiene sentido.
-    const wide = window.matchMedia("(min-width: 768px)")
+    const wide = window.matchMedia("(min-width: 1024px)")
     const onWide = () => wide.matches && setOpen(false)
     document.addEventListener("keydown", onKey)
     document.addEventListener("pointerdown", onPointer)
@@ -58,17 +58,17 @@ export function Navbar() {
   return (
     <motion.nav
       aria-label={copy.nav.menuLabel}
-      className="relative z-30 w-full shrink-0 px-3 py-1.5 md:px-6 md:py-6"
+      className="relative z-30 w-full shrink-0 px-3 py-1.5 lg:px-6 lg:py-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduced ? 0.2 : 0.7, ease: "easeOut" }}
     >
-      <div className="liquid-glass mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full px-2 py-0.5 md:gap-3 md:px-6 md:py-2">
-        <div className="flex min-w-0 items-center gap-6 md:gap-8">
-          <a href="#top" className="pressable inline-flex h-11 min-w-11 items-center pl-2 md:pl-0">
-            <span className="text-base font-semibold whitespace-nowrap text-text md:text-lg">Luca Fisogni</span>
+      <div className="liquid-glass mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full px-2 py-0.5 lg:gap-3 lg:px-6 lg:py-2">
+        <div className="flex min-w-0 items-center gap-6 lg:gap-8">
+          <a href="#top" className="pressable inline-flex h-11 min-w-11 items-center pl-2 lg:pl-0">
+            <span className="text-base font-semibold whitespace-nowrap text-text lg:text-lg">Luca Fisogni</span>
           </a>
-          <div className="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
+          <div className="hidden items-center gap-8 text-sm font-medium text-muted lg:flex">
             {links.map((link) => (
               <a
                 key={link.href}
@@ -80,7 +80,7 @@ export function Navbar() {
             ))}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1 md:gap-3">
+        <div className="flex shrink-0 items-center gap-1 lg:gap-3">
           <div
             role="group"
             aria-label={copy.nav.language}
@@ -112,14 +112,14 @@ export function Navbar() {
           <a
             href={cvHref}
             download="Luca_Fisogni_CV.pdf"
-            className="pressable hidden h-11 min-w-11 items-center justify-center px-1 text-sm font-medium whitespace-nowrap text-text transition-colors hover:text-muted md:inline-flex"
+            className="pressable hidden h-11 min-w-11 items-center justify-center px-1 text-sm font-medium whitespace-nowrap text-text transition-colors hover:text-muted lg:inline-flex"
           >
             {copy.nav.resume}
           </a>
           <button
             type="button"
             onClick={openWrite}
-            className="pressable hidden h-11 items-center rounded-full bg-black/55 px-4 text-sm font-medium whitespace-nowrap text-text md:inline-flex"
+            className="pressable hidden h-11 items-center rounded-full bg-black/55 px-4 text-sm font-medium whitespace-nowrap text-text lg:inline-flex"
           >
             {copy.nav.talk}
           </button>
@@ -130,7 +130,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? copy.nav.closeMenu : copy.nav.menu}
-            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-text md:hidden"
+            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-text lg:hidden"
           >
             {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
           </button>
@@ -142,7 +142,7 @@ export function Navbar() {
           <motion.div
             ref={panel}
             id="mobile-menu"
-            className="absolute inset-x-3 top-full z-40 mt-1 md:hidden"
+            className="absolute inset-x-3 top-full z-40 mt-1 lg:hidden"
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}

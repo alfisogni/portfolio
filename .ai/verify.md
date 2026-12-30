@@ -16,7 +16,7 @@ http://127.0.0.1:5179/ at 390 and at 1024.
 - Contrast: no text under 4.5:1. Re-measure after any change to veil, glass fill or text opacity (frames at 1 fps, worst 0.1% of pixels)
 - .liquid-glass fill is rgba(10,8,18,.55) and blur is 12px at 390 and at 1024
 - At 375: the nav is under 64px, no link or button under 44x44, overflow 0
-- Menu: opens with focus on the first link, Escape closes and focuses the button, a link closes it, widening to 768 closes it
+- Menu: opens with focus on the first link, Escape closes and focuses the button, a link closes it, widening to 1024 closes it. From 768 to 1023 it is the compact bar: no item overlaps another in ES or EN
 - grep finds no glass-pill, no text-[15px], no rounded-[..] and no inline font name in src
 - About at 1024: three rows share the same left and right edges. At 375 they stack with no overflow
 - Contact form with a stubbed fetch: 200 shows sending then sent and resets. 429, 500 and offline each show their own message and keep the text. Never test with the real EmailJS call, it mails Luca
